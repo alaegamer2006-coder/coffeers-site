@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee RS - Votre café d'exception à Meknès</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* Styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #5D4037;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #8D6E63;
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        /* Animation d'arrière-plan améliorée */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                linear-gradient(45deg, rgba(62, 39, 35, 0.85), rgba(93, 64, 55, 0.85)),
+                url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover, cover;
+            background-position: center, center;
+            background-blend-mode: overlay, normal;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .content-overlay {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(5px);
+        }
+        
+        /* En-tête amélioré */
+        header {
+            background-color: rgba(62, 39, 35, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            font-size: 2.8rem;
+            color: #D7CCC8;
+            margin-right: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover .logo-icon {
+            transform: rotate(15deg);
+        }
+        
+        .logo-text {
+            color: #D7CCC8;
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+        }
+        
+        .logo-subtitle {
+            display: block;
+            font-size: 0.9rem;
+            color: #BCAAA4;
+            font-weight: normal;
+            letter-spacing: 2px;
+        }
+        
+        .search-bar {
+            display: flex;
+            align-items: center;
+        }
+        
+        .search-bar input {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px 0 0 25px;
+            width: 280px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s;
+        }
+        
+        .search-bar input:focus {
+            background: white;
+            box-shadow: 0 0 0 2px #8D6E63;
+            outline: none;
+        }
+        
+        .search-bar button {
+            background-color: #8D6E63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 0 25px 25px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #6D4C41;
+        }
+        
+        /* Section Bienvenue améliorée */
+        .welcome-section {
+            text-align: center;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(62, 39, 35, 0.7), rgba(93, 64, 55, 0.7)),
+                url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        .welcome-title {
+            font-size: 4rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            color: #D7CCC8;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 2s ease;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background-color: #8D6E63;
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 2.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #6D4C41;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* Section des cafés améliorée */
+        .coffee-section {
+            padding: 80px 0;
+        }
+        
+        .coffee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .coffee-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .coffee-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .coffee-image {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            transition: transform 0.5s;
+        }
+        
+        .coffee-card:hover .coffee-image {
+            transform: scale(1.05);
+        }
+        
+        .coffee-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #8D6E63;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+        
+        .coffee-info {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .coffee-name {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #5D4037;
+        }
+        
+        .coffee-description {
+            color: #777;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .coffee-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8D6E63;
+        }
+        
+        /* Section Menu améliorée */
+        .menu-section {
+            padding: 80px 0;
+            background: 
+                linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .menu-category {
+            background: #8D6E63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .menu-category.active, .menu-category:hover {
+            background: #5D4037;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .menu-item {
+            display: flex;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .menu-item-image {
+            width: 100px;
+            height: 100px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+        }
+        
+        .menu-item-info {
+            padding: 15px;
+            flex-grow: 1;
+        }
+        
+        .menu-item-name {
+            font-size: 1.2rem;
+            color: #5D4037;
+            margin-bottom: 5px;
+        }
+        
+        .menu-item-description {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item-price {
+            font-weight: bold;
+            color: #8D6E63;
+            font-size: 1.1rem;
+        }
+        
+        /* Section des tables améliorée */
+        .tables-section {
+            padding: 80px 0;
+            background: 
+                linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .table-card {
+            background-color: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            padding: 30px 20px;
+            transition: all 0.4s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+        
+        .table-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            border-color: #8D6E63;
+        }
+        
+        .table-icon {
+            font-size: 3.5rem;
+            color: #8D6E63;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+        
+        .table-card:hover .table-icon {
+            transform: scale(1.1);
+        }
+        
+        .table-name {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #5D4037;
+        }
+        
+        .table-description {
+            color: #777;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .table-btn {
+            background-color: #8D6E63;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .table-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .table-btn:hover {
+            background-color: #6D4C41;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .table-btn:hover::before {
+            left: 100%;
+        }
+        
+        .table-capacity {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #8D6E63;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        /* Section de la carte améliorée */
+        .map-section {
+            padding: 80px 0;
+        }
+        
+        .map-container {
+            height: 450px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            position: relative;
+        }
+        
+        .map-placeholder {
+            height: 100%;
+            background: 
+                linear-gradient(rgba(93, 64, 55, 0.9), rgba(141, 110, 99, 0.9)),
+                url('https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .map-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .map-placeholder h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Section À propos améliorée */
+        .about-section {
+            padding: 80px 0;
+            background: 
+                linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            color: #5D4037;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .about-image {
+            height: 400px;
+            border-radius: 15px;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.5s;
+        }
+        
+        .about-image:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Section témoignages améliorée */
+        .testimonials-section {
+            padding: 80px 0;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 5rem;
+            color: #8D6E63;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8D6E63;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .author-info h4 {
+            color: #5D4037;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        /* Pied de page amélioré */
+        footer {
+            background-color: rgba(62, 39, 35, 0.95);
+            color: #D7CCC8;
+            padding: 60px 0 20px;
+            position: relative;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            color: #fff;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #8D6E63;
+        }
+        
+        .footer-section p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #D7CCC8;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .footer-links a:hover {
+            color: #8D6E63;
+            transform: translateX(5px);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #5D4037;
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: #8D6E63;
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #5D4037;
+            font-size: 0.9rem;
+            color: #BCAAA4;
+        }
+        
+        /* Bouton PDF amélioré */
+        .pdf-button-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+        }
+        
+        .pdf-button {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pdf-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .pdf-button:hover {
+            background-color: #b71c1c;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        
+        .pdf-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Animations améliorées */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease;
+        }
+        
+        /* Responsive amélioré */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                height: 300px;
+            }
+            
+            .welcome-title {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .logo-text {
+                font-size: 2rem;
+            }
+            
+            .search-bar input {
+                width: 200px;
+            }
+            
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .pdf-button-container {
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .pdf-button {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .content-overlay {
+                padding: 25px;
+            }
+        }
+        
+        @media print {
+            .pdf-button-container {
+                display: none;
+            }
+            
+            .bg-animation {
+                display: none;
+            }
+            
+            .content-overlay {
+                background-color: white;
+                box-shadow: none;
+            }
+            
+            header, footer {
+                background-color: #3E2723;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animation d'arrière-plan améliorée -->
+    <div class="bg-animation"></div>
+    
+    <!-- Bouton de téléchargement PDF amélioré -->
+    <div class="pdf-button-container">
+        <button class="pdf-button" id="downloadPdf">
+            <i class="fas fa-file-pdf"></i> Télécharger PDF
+        </button>
+    </div>
+    
+    <!-- En-tête amélioré -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-mug-hot"></i>
+                    </div>
+                    <div class="logo-text">
+                        Coffee RS
+                        <span class="logo-subtitle">DEPUIS 2010</span>
+                    </div>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Rechercher un café...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Bienvenue améliorée -->
+    <section class="welcome-section">
+        <div class="container">
+            <h1 class="welcome-title">BIENVENUE CHEZ COFFEE RS</h1>
+            <p class="welcome-subtitle">Découvrez l'art du café dans un cadre chaleureux au cœur de la médina de Meknès</p>
+            <a href="#coffees" class="btn-primary">Découvrir nos cafés</a>
+        </div>
+    </section>
+
+    <!-- Section des cafés améliorée -->
+    <section id="coffees" class="coffee-section">
+        <div class="container">
+            <div class="content-overlay">
+                <h2 class="section-title">Nos Cafés d'Exception</h2>
+                <div class="coffee-grid">
+                    <!-- Café 1: Espresso -->
+                    <div class="coffee-card fade-in">
+                        <div class="coffee-image" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');">
+                            <span class="coffee-badge">Populaire</span>
+                        </div>
+                        <div class="coffee-info">
+                            <h3 class="coffee-name">Espresso</h3>
+                            <p class="coffee-description">Un café intense et corsé, préparé à partir de grains d'arabica sélectionnés avec soin et torréfiés à la perfection.</p>
+                            <p class="coffee-price">25 DH</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Café 2: Cappuccino -->
+                    <div class="coffee-card fade-in">
+                        <div class="coffee-image" style="background-image: url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');">
+                            <span class="coffee-badge">Crémeux</span>
+                        </div>
+                        <div class="coffee-info">
+                            <h3 class="coffee-name">Cappuccino</h3>
+                            <p class="coffee-description">L'équilibre parfait entre espresso, lait chaud et mousse de lait onctueuse, saupoudré de cacao.</p>
+                            <p class="coffee-price">30 DH</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Café 3: Café Latte -->
+                    <div class="coffee-card fade-in">
+                        <div class="coffee-image" style="background-image: url('https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');">
+                            <span class="coffee-badge">Doux</span>
+                        </div>
+                        <div class="coffee-info">
+                            <h3 class="coffee-name">Café Latte</h3>
+                            <p class="coffee-description">Un espresso doux combiné à du lait vapeur et une fine couche de mousse, parfait pour les palais délicats.</p>
+                            <p class="coffee-price">28 DH</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Café 4: Americano -->
+                    <div class="coffee-card fade-in">
+                        <div class="coffee-image" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');">
+                            <span class="coffee-badge">Classique</span>
+                        </div>
+                        <div class="coffee-info">
+                            <h3 class="coffee-name">Americano</h3>
+                            <p class="coffee-description">Espresso allongé avec de l'eau chaude pour un café léger et aromatique, idéal pour une longue dégustation.</p>
+                            <p class="coffee-price">22 DH</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Menu améliorée -->
+    <section class="menu-section">
+        <div class="container">
+            <div class="content-overlay">
+                <h2 class="section-title">Notre Menu Complet</h2>
+                <div class="menu-categories">
+                    <button class="menu-category active">Tous</button>
+                    <button class="menu-category">Cafés</button>
+                    <button class="menu-category">Thés</button>
+                    <button class="menu-category">Pâtisseries</button>
+                    <button class="menu-category">Boissons Fraîches</button>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-item fade-in">
+                        <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="menu-item-info">
+                            <h3 class="menu-item-name">Espresso Classique</h3>
+                            <p class="menu-item-description">Café intense et corsé</p>
+                            <p class="menu-item-price">25 DH</p>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in">
+                        <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="menu-item-info">
+                            <h3 class="menu-item-name">Cappuccino Italien</h3>
+                            <p class="menu-item-description">Espresso, lait chaud et mousse onctueuse</p>
+                            <p class="menu-item-price">30 DH</p>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in">
+                        <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1561047029-3000c68339ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="menu-item-info">
+                            <h3 class="menu-item-name">Latte Artisanal</h3>
+                            <p class="menu-item-description">Espresso doux avec lait vapeur</p>
+                            <p class="menu-item-price">28 DH</p>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in">
+                        <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="menu-item-info">
+                            <h3 class="menu-item-name">Thé à la Menthe</h3>
+                            <p class="menu-item-description">Thé vert avec menthe fraîche</p>
+                            <p class="menu-item-price">20 DH</p>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in">
+                        <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="menu-item-info">
+                            <h3 class="menu-item-name">Croissant au Beurre</h3>
+                            <p class="menu-item-description">Croissant artisanal feuilleté</p>
+                            <p class="menu-item-price">12 DH</p>
+                        </div>
+                    </div>
+                    <div class="menu-item fade-in">
+                        <div class="menu-item-image" style="background-image: url('https://images.unsplash.com/photo-1621303837174-89787a7d4729?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80');"></div>
+                        <div class="menu-item-info">
+                            <h3 class="menu-item-name">Smoothie Fraise</h3>
+                            <p class="menu-item-description">Smoothie fraise et banane</p>
+                            <p class="menu-item-price">35 DH</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section À propos améliorée -->
+    <section class="about-section">
+        <div class="container">
+            <div class="content-overlay">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Notre Histoire</h3>
+                        <p>Fondé en 2010 au cœur de la médina de Meknès, Coffee RS est bien plus qu'un simple café. C'est un lieu de rencontre, d'inspiration et de partage où l'art du café rencontre la tradition marocaine.</p>
+                        <p>Nos grains de café sont soigneusement sélectionnés auprès de producteurs éthiques et torréfiés localement pour préserver leurs arômes uniques. Chaque tasse que nous servons raconte une histoire de passion et de dévouement.</p>
+                        <p>Que vous soyez un habitué ou un visiteur de passage, notre équipe chaleureuse vous accueillera avec le sourire et vous guidera dans votre découverte des saveurs du café.</p>
+                    </div>
+                    <div class="about-image" style="background-image: url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80');"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section des tables améliorée -->
+    <section class="tables-section">
+        <div class="container">
+            <div class="content-overlay">
+                <h2 class="section-title">Réservation de Tables</h2>
+                <div class="tables-grid">
+                    <!-- Table 1 personne -->
+                    <div class="table-card fade-in">
+                        <div class="table-capacity">1</div>
+                        <div class="table-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h3 class="table-name">Table 1 Personne</h3>
+                        <p class="table-description">Parfaite pour une pause solitaire avec un bon livre ou pour travailler en toute tranquillité</p>
+                        <button class="table-btn">Réserver</button>
+                    </div>
+                    
+                    <!-- Table 2 personnes -->
+                    <div class="table-card fade-in">
+                        <div class="table-capacity">2</div>
+                        <div class="table-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h3 class="table-name">Table 2 Personnes</h3>
+                        <p class="table-description">Idéale pour un rendez-vous romantique ou une conversation entre amis</p>
+                        <button class="table-btn">Réserver</button>
+                    </div>
+                    
+                    <!-- Table 3 personnes -->
+                    <div class="table-card fade-in">
+                        <div class="table-capacity">3</div>
+                        <div class="table-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="table-name">Table 3 Personnes</h3>
+                        <p class="table-description">Pour une petite réunion professionnelle ou une discussion de groupe</p>
+                        <button class="table-btn">Réserver</button>
+                    </div>
+                    
+                    <!-- Table 4 personnes -->
+                    <div class="table-card fade-in">
+                        <div class="table-capacity">4</div>
+                        <div class="table-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h3 class="table-name">Table 4 Personnes</h3>
+                        <p class="table-description">Parfaite pour une famille ou un groupe d'amis souhaitant partager un moment</p>
+                        <button class="table-btn">Réserver</button>
+                    </div>
+                    
+                    <!-- Table 5 personnes -->
+                    <div class="table-card fade-in">
+                        <div class="table-capacity">5</div>
+                        <div class="table-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="table-name">Table 5 Personnes</h3>
+                        <p class="table-description">Pour célébrer un événement spécial entre collègues ou amis</p>
+                        <button class="table-btn">Réserver</button>
+                    </div>
+                    
+                    <!-- Table 6 personnes -->
+                    <div class="table-card fade-in">
+                        <div class="table-capacity">6</div>
+                        <div class="table-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="table-name">Table 6 Personnes</h3>
+                        <p class="table-description">Notre plus grande table, idéale pour les réunions de famille ou groupes</p>
+                        <button class="table-btn">Réserver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section témoignages améliorée -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="content-overlay">
+                <h2 class="section-title">Ce Que Disent Nos Clients</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card fade-in">
+                        <p class="testimonial-text">"Le meilleur café de Meknès ! L'ambiance est chaleureuse, le personnel est accueillant et leurs espresso est tout simplement parfait. Je viens ici chaque matin avant le travail."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">MK</div>
+                            <div class="author-info">
+                                <h4>Mohamed K.</h4>
+                                <p>Client régulier</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card fade-in">
+                        <p class="testimonial-text">"J'adore venir travailler ici. Le wifi est excellent, l'ambiance est calme et leurs cappuccino est divin. Ma table préférée est près de la fenêtre avec vue sur la rue animée."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SF</div>
+                            <div class="author-info">
+                                <h4>Sophie F.</h4>
+                                <p>Étudiante</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card fade-in">
+                        <p class="testimonial-text">"Un véritable havre de paix dans la médina. Le décor est magnifique, les cafés sont exceptionnels et les pâtisseries maison sont délicieuses. Je recommande vivement !"</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AR</div>
+                            <div class="author-info">
+                                <h4>Ahmed R.</h4>
+                                <p>Touriste</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section de la carte améliorée -->
+    <section class="map-section">
+        <div class="container">
+            <div class="content-overlay">
+                <h2 class="section-title">Notre Emplacement</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Coffee RS - Médina de Meknès</h3>
+                        <p>123, Rue de la Kasbah, Meknès 50000</p>
+                        <p>Ouvert tous les jours de 7h00 à 22h00</p>
+                        <p style="margin-top: 20px;">
+                            <a href="#" style="color: white; text-decoration: underline;">Voir l'itinéraire</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pied de page amélioré -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Localisation -->
+                <div class="footer-section">
+                    <h3>Notre Emplacement</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123, Rue de la Kasbah</p>
+                    <p>Médina, Meknès 50000</p>
+                    <p><i class="fas fa-phone"></i> +212 5 35 55 12 34</p>
+                    <p><i class="fas fa-envelope"></i> contact@coffeers-meknes.ma</p>
+                </div>
+                
+                <!-- Horaires -->
+                <div class="footer-section">
+                    <h3>Horaires d'Ouverture</h3>
+                    <p>Lundi - Vendredi: 7h00 - 22h00</p>
+                    <p>Samedi: 8h00 - 23h00</p>
+                    <p>Dimanche: 8h00 - 22h00</p>
+                    <p>Service de réservation disponible</p>
+                </div>
+                
+                <!-- Liens rapides -->
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#coffees"><i class="fas fa-coffee"></i> Nos Cafés</a></li>
+                        <li><a href="#"><i class="fas fa-calendar-alt"></i> Réservation</a></li>
+                        <li><a href="#"><i class="fas fa-glass-cheers"></i> Événements</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> À Propos</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Réseaux sociaux -->
+                <div class="footer-section">
+                    <h3>Suivez-Nous</h3>
+                    <p>Restez connecté pour découvrir nos nouveautés et événements</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Coffee RS - Tous droits réservés. | Conçu avec <i class="fas fa-heart"></i> à Meknès</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation au défilement améliorée
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Initialiser l'opacité pour l'animation
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            });
+            
+            window.addEventListener('scroll', fadeInOnScroll);
+            fadeInOnScroll(); // Vérifier les éléments visibles au chargement
+            
+            // Gestion des catégories du menu
+            const menuCategories = document.querySelectorAll('.menu-category');
+            menuCategories.forEach(category => {
+                category.addEventListener('click', function() {
+                    menuCategories.forEach(cat => cat.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Ici, vous pourriez ajouter une logique pour filtrer les éléments du menu
+                    // en fonction de la catégorie sélectionnée
+                });
+            });
+            
+            // Fonction pour générer le PDF améliorée
+            document.getElementById('downloadPdf').addEventListener('click', function() {
+                // Afficher un message de chargement
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Génération du PDF...';
+                this.disabled = true;
+                
+                // Utiliser html2canvas et jsPDF pour créer le PDF
+                const { jsPDF } = window.jspdf;
+                
+                // Capturer chaque section séparément pour un meilleur résultat
+                const sections = document.querySelectorAll('section, header, footer');
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                let currentPage = 1;
+                
+                // Fonction récursive pour capturer chaque section
+                function captureSection(index) {
+                    if (index >= sections.length) {
+                        // Toutes les sections ont été capturées
+                        pdf.save('Coffee_RS_Menu.pdf');
+                        document.getElementById('downloadPdf').innerHTML = originalText;
+                        document.getElementById('downloadPdf').disabled = false;
+                        return;
+                    }
+                    
+                    const section = sections[index];
+                    
+                    html2canvas(section, {
+                        scale: 2, // Augmenter la résolution
+                        useCORS: true,
+                        allowTaint: true,
+                        logging: false
+                    }).then(canvas => {
+                        const imgData = canvas.toDataURL('image/jpeg', 0.9);
+                        const imgWidth = pdf.internal.pageSize.getWidth();
+                        const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                        
+                        // Ajouter une nouvelle page si nécessaire (sauf pour la première)
+                        if (index > 0) {
+                            pdf.addPage();
+                            currentPage++;
+                        }
+                        
+                        pdf.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+                        
+                        // Passer à la section suivante
+                        captureSection(index + 1);
+                    }).catch(error => {
+                        console.error('Erreur lors de la capture:', error);
+                        document.getElementById('downloadPdf').innerHTML = originalText;
+                        document.getElementById('downloadPdf').disabled = false;
+                    });
+                }
+                
+                // Commencer la capture
+                captureSection(0);
+            });
+        });
+    </script>
+</body>
+</html>
